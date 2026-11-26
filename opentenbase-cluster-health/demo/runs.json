@@ -1,0 +1,385 @@
+{
+  "publication_note": "公开演示使用 RFC 5737 示例地址和账号别名。客户端路径使用占位值，服务端版本保留产品版本。检查场景、节点标识、结果、SQLSTATE 和退出码来自实测。",
+  "generated_at": "2026-11-21T04:11:02+00:00",
+  "environment": {
+    "management_version": "v5.21.8",
+    "client_python": "Python 3.7.3",
+    "managed_process_status": "[Result] Total: 8, Running: 8, Stopped: 0, Unknown: 0",
+    "unit_tests": {
+      "count": 14,
+      "exit_code": 0
+    },
+    "script_sha256": "64300bde6c91c6d5449c1c2b123413eba65dd7316bfb6e4d540bc9cdf328f1b4"
+  },
+  "runs": [
+    {
+      "scenario": "cn_to_dn",
+      "connection": {
+        "PGHOST": "192.0.2.10",
+        "PGPORT": "11003",
+        "PGUSER": "demo_admin",
+        "PGDATABASE": "postgres"
+      },
+      "command": [
+        "python3",
+        "-B",
+        "scripts/inspect_cluster.py",
+        "--psql",
+        "/path/to/psql"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "schema_version": 1,
+        "checked_at": "2026-11-21T04:11:03+00:00",
+        "status": "ok",
+        "nodes": [
+          {
+            "node_name": "cn0001",
+            "node_type": "C",
+            "node_host": "192.0.2.10",
+            "node_port": 11003
+          },
+          {
+            "node_name": "dn0001",
+            "node_type": "D",
+            "node_host": "192.0.2.10",
+            "node_port": 11006
+          },
+          {
+            "node_name": "dn0002",
+            "node_type": "D",
+            "node_host": "192.0.2.11",
+            "node_port": 11006
+          },
+          {
+            "node_name": "gtm0001",
+            "node_type": "G",
+            "node_host": "192.0.2.10",
+            "node_port": 11000
+          }
+        ],
+        "dn_probes": [
+          {
+            "node_name": "dn0001",
+            "status": "passed",
+            "reported_name": "dn0001"
+          },
+          {
+            "node_name": "dn0002",
+            "status": "passed",
+            "reported_name": "dn0002"
+          }
+        ],
+        "version": "PostgreSQL 10.0 @ OpenTenBase_v5.0 OpenTenBase V5.21",
+        "coordinator": "cn0001",
+        "read_only": true
+      },
+      "stderr": ""
+    },
+    {
+      "scenario": "inventory",
+      "connection": {
+        "PGHOST": "192.0.2.10",
+        "PGPORT": "11003",
+        "PGUSER": "demo_admin",
+        "PGDATABASE": "postgres"
+      },
+      "command": [
+        "python3",
+        "-B",
+        "scripts/inspect_cluster.py",
+        "--psql",
+        "/path/to/psql",
+        "--inventory-only"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "schema_version": 1,
+        "checked_at": "2026-11-21T04:11:04+00:00",
+        "status": "inventory_only",
+        "nodes": [
+          {
+            "node_name": "cn0001",
+            "node_type": "C",
+            "node_host": "192.0.2.10",
+            "node_port": 11003
+          },
+          {
+            "node_name": "dn0001",
+            "node_type": "D",
+            "node_host": "192.0.2.10",
+            "node_port": 11006
+          },
+          {
+            "node_name": "dn0002",
+            "node_type": "D",
+            "node_host": "192.0.2.11",
+            "node_port": 11006
+          },
+          {
+            "node_name": "gtm0001",
+            "node_type": "G",
+            "node_host": "192.0.2.10",
+            "node_port": 11000
+          }
+        ],
+        "dn_probes": [],
+        "version": "PostgreSQL 10.0 @ OpenTenBase_v5.0 OpenTenBase V5.21",
+        "coordinator": "cn0001",
+        "read_only": true
+      },
+      "stderr": ""
+    },
+    {
+      "scenario": "gtm_port",
+      "connection": {
+        "PGHOST": "192.0.2.10",
+        "PGPORT": "11000",
+        "PGUSER": "demo_admin",
+        "PGDATABASE": "postgres"
+      },
+      "command": [
+        "python3",
+        "-B",
+        "scripts/inspect_cluster.py",
+        "--psql",
+        "/path/to/psql"
+      ],
+      "exit_code": 2,
+      "stdout": {
+        "schema_version": 1,
+        "checked_at": "2026-11-21T04:11:06+00:00",
+        "status": "error",
+        "nodes": [],
+        "dn_probes": [],
+        "error": {
+          "reason": "connection_failed",
+          "psql_exit": 2
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "scenario": "dn_endpoint",
+      "connection": {
+        "PGHOST": "192.0.2.10",
+        "PGPORT": "11006",
+        "PGUSER": "demo_admin",
+        "PGDATABASE": "postgres"
+      },
+      "command": [
+        "python3",
+        "-B",
+        "scripts/inspect_cluster.py",
+        "--psql",
+        "/path/to/psql"
+      ],
+      "exit_code": 2,
+      "stdout": {
+        "schema_version": 1,
+        "checked_at": "2026-11-21T04:11:07+00:00",
+        "status": "error",
+        "nodes": [
+          {
+            "node_name": "cn0001",
+            "node_type": "C",
+            "node_host": "192.0.2.10",
+            "node_port": 11003
+          },
+          {
+            "node_name": "dn0001",
+            "node_type": "D",
+            "node_host": "192.0.2.10",
+            "node_port": 11006
+          },
+          {
+            "node_name": "dn0002",
+            "node_type": "D",
+            "node_host": "192.0.2.11",
+            "node_port": 11006
+          },
+          {
+            "node_name": "gtm0001",
+            "node_type": "G",
+            "node_host": "192.0.2.10",
+            "node_port": 11000
+          }
+        ],
+        "dn_probes": [],
+        "version": "PostgreSQL 10.0 @ OpenTenBase_v5.0 OpenTenBase V5.21",
+        "coordinator": "dn0001",
+        "read_only": true,
+        "error": {
+          "reason": "coordinator_required"
+        }
+      },
+      "stderr": ""
+    },
+    {
+      "scenario": "restricted_account",
+      "connection": {
+        "PGHOST": "192.0.2.10",
+        "PGPORT": "11003",
+        "PGUSER": "demo_reader",
+        "PGDATABASE": "postgres"
+      },
+      "command": [
+        "python3",
+        "-B",
+        "scripts/inspect_cluster.py",
+        "--psql",
+        "/path/to/psql"
+      ],
+      "exit_code": 1,
+      "stdout": {
+        "schema_version": 1,
+        "checked_at": "2026-11-21T04:11:08+00:00",
+        "status": "degraded",
+        "nodes": [
+          {
+            "node_name": "cn0001",
+            "node_type": "C",
+            "node_host": "192.0.2.10",
+            "node_port": 11003
+          },
+          {
+            "node_name": "dn0001",
+            "node_type": "D",
+            "node_host": "192.0.2.10",
+            "node_port": 11006
+          },
+          {
+            "node_name": "dn0002",
+            "node_type": "D",
+            "node_host": "192.0.2.11",
+            "node_port": 11006
+          },
+          {
+            "node_name": "gtm0001",
+            "node_type": "G",
+            "node_host": "192.0.2.10",
+            "node_port": 11000
+          }
+        ],
+        "dn_probes": [
+          {
+            "node_name": "dn0001",
+            "status": "failed",
+            "reason": "permission_denied",
+            "psql_exit": 1,
+            "sqlstate": "42501"
+          },
+          {
+            "node_name": "dn0002",
+            "status": "failed",
+            "reason": "permission_denied",
+            "psql_exit": 1,
+            "sqlstate": "42501"
+          }
+        ],
+        "version": "PostgreSQL 10.0 @ OpenTenBase_v5.0 OpenTenBase V5.21",
+        "coordinator": "cn0001",
+        "read_only": true
+      },
+      "stderr": ""
+    },
+    {
+      "scenario": "restricted_inventory",
+      "connection": {
+        "PGHOST": "192.0.2.10",
+        "PGPORT": "11003",
+        "PGUSER": "demo_reader",
+        "PGDATABASE": "postgres"
+      },
+      "command": [
+        "python3",
+        "-B",
+        "scripts/inspect_cluster.py",
+        "--psql",
+        "/path/to/psql",
+        "--inventory-only"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "schema_version": 1,
+        "checked_at": "2026-11-21T04:11:10+00:00",
+        "status": "inventory_only",
+        "nodes": [
+          {
+            "node_name": "cn0001",
+            "node_type": "C",
+            "node_host": "192.0.2.10",
+            "node_port": 11003
+          },
+          {
+            "node_name": "dn0001",
+            "node_type": "D",
+            "node_host": "192.0.2.10",
+            "node_port": 11006
+          },
+          {
+            "node_name": "dn0002",
+            "node_type": "D",
+            "node_host": "192.0.2.11",
+            "node_port": 11006
+          },
+          {
+            "node_name": "gtm0001",
+            "node_type": "G",
+            "node_host": "192.0.2.10",
+            "node_port": 11000
+          }
+        ],
+        "dn_probes": [],
+        "version": "PostgreSQL 10.0 @ OpenTenBase_v5.0 OpenTenBase V5.21",
+        "coordinator": "cn0001",
+        "read_only": true
+      },
+      "stderr": ""
+    }
+  ],
+  "psql_checks": [
+    {
+      "scenario": "cn_port_psql",
+      "arguments": [
+        "-p",
+        "11003",
+        "-U",
+        "demo_admin",
+        "-c",
+        "SELECT 1"
+      ],
+      "exit_code": 0,
+      "stdout": "1",
+      "stderr": ""
+    },
+    {
+      "scenario": "gtm_port_psql",
+      "arguments": [
+        "-p",
+        "11000",
+        "-U",
+        "demo_admin",
+        "-c",
+        "SELECT 1"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "psql: server closed the connection unexpectedly\n\tThis probably means the server terminated abnormally\n\tbefore or while processing the request."
+    },
+    {
+      "scenario": "restricted_role_sql",
+      "arguments": [
+        "-p",
+        "11003",
+        "-U",
+        "demo_reader",
+        "-c",
+        "EXECUTE DIRECT ON (dn0001) 'SELECT pg_catalog.current_setting(''pgxc_node_name'')'"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "ERROR:  (42501) must be superuser to use EXECUTE DIRECT"
+    }
+  ]
+}
